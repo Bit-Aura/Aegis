@@ -1,15 +1,29 @@
+# Use Python 3.10
 FROM python:3.10-slim
 
+# Set working directory
 WORKDIR /app
 
-# Install system deps (h3 needs gcc for compilation on some platforms)
-RUN apt-get update && apt-get install -y gcc && rm -rf /var/lib/apt/lists/*
+# Install system deps (important for some ML libs)
+RUN apt-get update && apt-get install -y \
+    gcc \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
+# Copy requirements first (for caching)
 COPY requirements.txt .
+
+# Install Python deps
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Install missing missing dependencies to make the template work cleanly
+RUN pip install --no-cache-dir aiokafka>=0.10.0 redis>=5.0.4
+
+# Copy app code
 COPY . .
 
-EXPOSE 8001
+# Expose correct port (change per service)
+EXPOSE 8004
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+# Run FastAPI
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8004"]
