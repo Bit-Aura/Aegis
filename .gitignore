@@ -2,8 +2,6 @@
 node_modules/
 
 # env files
-.env
-.env.*
 !.env.example
 
 # Expo
@@ -53,7 +51,6 @@ app-example
 
 # default IDE files
 .idea/
-.vscode/
 
 # Python Virtual Environments & Cache
 __pycache__/
@@ -84,7 +81,6 @@ ENV/
 env.bak/
 venv.bak/
 /generated/prisma
-.env
 ml-services/.venv/
 
 # Aegis System Folders
@@ -95,3 +91,4 @@ ml-services/.venv/
 
 # Build
 dist/
+config.bat
